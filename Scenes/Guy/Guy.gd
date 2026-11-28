@@ -345,15 +345,19 @@ func wall_jump() -> bool:
 		return true
 	else:
 		return false
+		
 
 func double_jump() -> bool:
 	if is_on_floor():
 		return false
 	elif is_on_wall():
 		return false
+	elif not stance == Stance.ready:
+		return false
 	elif double_jump_charges <= 0:
 		return false
 	else:
+		sap(POISE_BASE_COST)
 		velocity.y = -sqrt(JUMP_BASE_HEIGHT * 1960)
 		double_jump_charges -= 1
 		return true

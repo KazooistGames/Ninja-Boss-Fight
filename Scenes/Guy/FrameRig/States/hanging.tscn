@@ -12,3 +12,4 @@ fps = 1
 [node name="hurt" type="Node" parent="." unique_id=2076973515]
 script = ExtResource("2_c1dda")
 offset = Array[Vector2i]([Vector2i(-2, 0)])
+height = Array[float]([16.0])

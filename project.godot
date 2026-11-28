@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Shield Squire"
+config/name="Ninja Boss Fight"
 run/main_scene="uid://cgbmicstbteog"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://_archive/icon.svg"
