@@ -14,5 +14,12 @@ last_i = 10
 
 [node name="hurt" type="Node" parent="." unique_id=1730018815]
 script = ExtResource("3_w1xg3")
-offset = Array[Vector2i]([Vector2i(1, 1)])
-radius = Array[float]([5.0])
+offset = Array[Vector2i]([Vector2i(3, 1), Vector2i(2, 1)])
+
+[node name="hit" type="Node" parent="." unique_id=927058654]
+script = ExtResource("3_w1xg3")
+type = 1
+offset = Array[Vector2i]([Vector2i(-2, -3), Vector2i(-3, -3), Vector2i(-4, -3), Vector2i(-9, -2), Vector2i(-13, -4)])
+radius = Array[float]([2.0])
+height = Array[float]([10.0])
+rotation = Array[float]([90.0])

@@ -1,3 +1,4 @@
+@tool
 class_name Guy extends CharacterBody2D
 
 const MASK = SwordSquire.LAYER.TERRAIN + SwordSquire.LAYER.OBSTACLES + SwordSquire.LAYER.GUY
@@ -114,7 +115,8 @@ func _physics_process(delta : float) -> void:
 
 var target_speed := 0.0
 func _movement(delta : float) -> void:
-	
+	if Engine.is_editor_hint():
+		return
 	#Coyote timer	
 	if is_on_floor() or is_wallhanging():
 		if coyote_timer >= COYOTE_PERIOD:
@@ -177,6 +179,8 @@ func _movement(delta : float) -> void:
 	
 
 func _state_transitions():
+	if Engine.is_editor_hint():
+		return
 	if HP <= 0:
 		frame_rig.set_state('die')
 		return	

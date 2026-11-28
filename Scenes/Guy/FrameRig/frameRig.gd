@@ -13,7 +13,7 @@ extends Sprite2D
 @export var playback_speed = 1.0
 @export var current_frame_index := 0
 @export var frame_timer := 0.0
-
+@export var editor_frame := -1
 
 
 @export var sheet : FrameSheet :
@@ -26,11 +26,7 @@ extends Sprite2D
 			equalize_box_colliders(sheet.hurt_frames, hurtbox)
 			equalize_box_colliders(sheet.hit_frames, hitbox)
 			play()		
-				
-		
-#@export var hurt_sheets : Array[BoxSheet]				
-#@export var hit_sheets : Array[BoxSheet]				
-				
+
 signal started()
 signal looped()
 signal finished()
@@ -46,7 +42,9 @@ func _physics_process(delta: float) -> void:
 	if sheet == null:
 		return
 		
-	if not playing:
+	if Engine.is_editor_hint() and editor_frame >= 0:
+		current_frame_index = editor_frame
+	elif not playing:
 		frame_timer = 0
 	else:
 		frame_timer += delta * playback_speed
@@ -66,7 +64,7 @@ func _physics_process(delta: float) -> void:
 func _get_next_frame():
 	if current_frame_index < sheet.last_i:
 		current_frame_index += 1	
-	elif sheet.loop:
+	elif sheet.loop or Engine.is_editor_hint():
 		current_frame_index = sheet.first_i
 		looped.emit()	
 	else:
@@ -92,6 +90,7 @@ func _simulate_current_frame(box : Area2D, box_sheets : Array[BoxSheet]):
 		var box_sheet : BoxSheet = box_sheets[index]
 		var collider : CollisionShape2D = colliders[index]
 		set_collider_frame(collider, box_sheet, active_frame_index)
+		
 		
 func play():
 	started.emit()
@@ -133,12 +132,12 @@ func equalize_box_colliders(box_frames : Array[BoxSheet], box : Area2D):
 	assert(colliders.size() == box_frames.size())
 
 			
-			
 func set_collider_frame(collider : CollisionShape2D, frames : BoxSheet, active_frame_index : int):
 	# uses ternaries as null coalescion to avoid editor error spam
 	var frame_offset = frames.offset[active_frame_index] if active_frame_index >= 0 and active_frame_index < frames.offset.size() else null
 	var frame_radius = frames.radius[active_frame_index] if active_frame_index >= 0 and active_frame_index < frames.radius.size() else null
 	var frame_height = frames.height[active_frame_index] if active_frame_index >= 0 and active_frame_index < frames.height.size() else null
+	var frame_rotation = frames.rotation[active_frame_index] if active_frame_index >= 0 and active_frame_index < frames.rotation.size() else null
 	
 	if frame_offset != null:
 		frame_offset.x *= -guy.facing_direction 
@@ -147,3 +146,5 @@ func set_collider_frame(collider : CollisionShape2D, frames : BoxSheet, active_f
 		collider.shape.radius = frame_radius
 	if frame_height != null:
 		collider.shape.height = frame_height	
+	if frame_rotation != null:
+		collider.rotation_degrees = frame_rotation

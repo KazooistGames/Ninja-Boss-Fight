@@ -12,3 +12,5 @@ enum Type {
 @export var offset : Array[Vector2i] = [Vector2i.DOWN]
 @export var radius : Array[float] = [4]
 @export var height : Array[float] = [18]
+
+@export var rotation : Array[float] = [0.0]
