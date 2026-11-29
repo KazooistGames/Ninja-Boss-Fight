@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	if Engine.is_editor_hint() and editor_frame >= 0:
-		current_frame_index = editor_frame
+		current_frame_index = editor_frame + sheet.first_i
 	elif not playing:
 		frame_timer = 0
 	else:
@@ -121,7 +121,8 @@ func set_state(state_name : String):
 func equalize_box_colliders(box_frames : Array[BoxSheet], box : Area2D):
 	if box == null:
 		return
-	var colliders = box.get_children().filter(func(x): return x is CollisionShape2D)
+	var colliders : Array[CollisionShape2D]
+	colliders.assign(box.get_children().filter(func(x): return x is CollisionShape2D))
 	while(colliders.size() < box_frames.size()):
 		var new_col = CollisionShape2D.new()
 		new_col.shape = CapsuleShape2D.new()
@@ -130,6 +131,12 @@ func equalize_box_colliders(box_frames : Array[BoxSheet], box : Area2D):
 	while(colliders.size() > box_frames.size()):	
 		colliders.pop_back().queue_free()
 	assert(colliders.size() == box_frames.size())
+	for i in range(box_frames.size()):
+		if box_frames[i].type == BoxSheet.Type.hurt:
+			colliders[i].debug_color = Color.SKY_BLUE
+		elif box_frames[i].type == BoxSheet.Type.hit:
+			colliders[i].debug_color = Color.RED
+		colliders[i].debug_color.a = 0.3
 
 			
 func set_collider_frame(collider : CollisionShape2D, frames : BoxSheet, active_frame_index : int):

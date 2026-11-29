@@ -6,3 +6,4 @@ res://Scenes/Guy/Archetypes/Swordsman/Swordsman.tscn
 res://Scenes/Guy/FrameRig/frameRig.gd
 res://Scenes/Guy/FrameRig/States/aerial.tscn
 res://Scenes/Guy/FrameRig/frameSheet.gd
+res://Scenes/Guy/FrameRig/States/slash.tscn
