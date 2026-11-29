@@ -49,7 +49,7 @@ func initialize(size : Vector2i, offset := Vector2i.ZERO):
 	#grid_labels.clear()
 	grid_candidates.clear()
 	for x in range(offset.x, size.x + offset.x):
-		for y in range(offset.x, size.x + offset.x):
+		for y in range(offset.y, size.y + offset.y):
 			init_cell(Vector2i(x, y))
 					
 	initialized.emit()

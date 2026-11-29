@@ -16,8 +16,8 @@ func toggle(value = null):
 	return visible
 
 func _on_quit_pressed() -> void:
-	SwordSquire.quit()
+	NinjaBossFight.quit()
 
 
 func _on_duel_pressed() -> void:
-	SwordSquire.load_scene("res://Scenes/Duel.tscn")
+	NinjaBossFight.load_scene("res://Scenes/Map/Duel.tscn")

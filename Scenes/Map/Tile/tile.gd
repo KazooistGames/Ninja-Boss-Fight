@@ -98,8 +98,8 @@ func build_foreground(sig : String):
 		
 	# Create CollisionPolygon2D nodes for each generated polygon
 	body = StaticBody2D.new()
-	body.collision_layer = SwordSquire.LAYER.TERRAIN
-	body.collision_mask = SwordSquire.LAYER.GUY
+	body.collision_layer = NinjaBossFight.LAYER.TERRAIN
+	body.collision_mask = NinjaBossFight.LAYER.GUY
 	add_child(body)
 	#var half := Vector2(foreground.texture.get_size()) / 2.0
 	for poly in polys:

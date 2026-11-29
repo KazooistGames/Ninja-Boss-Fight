@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bkt8a20ec31ev" path="res://Scenes/Guy/FrameRig/hurt_box.gd" id="4_klt75"]
 
 [node name="frameRig" type="Sprite2D" unique_id=19226099]
+z_index = 1
 texture = ExtResource("1_ogbdo")
 region_enabled = true
 region_rect = Rect2(216, 0, 36, 24)

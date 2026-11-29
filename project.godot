@@ -21,14 +21,14 @@ config/icon="res://_archive/icon.svg"
 
 [autoload]
 
-SwordSquire="*uid://b143xsdphes5r"
+NinjaBossFight="*uid://b143xsdphes5r"
 PlayerInterface="*uid://b45v2xnp3sfqs"
 Lobby="*uid://c7t7aj2thcvje"
 
 [display]
 
-window/stretch/mode="viewport"
-window/stretch/scale_mode="integer"
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [dotnet]
 

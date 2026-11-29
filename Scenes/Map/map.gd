@@ -32,8 +32,11 @@ func build():
 			chunk.queue_free()
 			all_chunks.erase(all_chunks.find_key(chunk))
 			
-	root_chunk = spawn_chunk(Vector2i.ZERO, Chunk.DEFAULT_SIZE )	
+	root_chunk = spawn_chunk(Vector2i.ZERO, Vector2i(12, 4) )	
 	root_chunk.generate()
+	await root_chunk.generated
+	root_chunk.tile_over()
+	await root_chunk.tiled
 	built.emit()
 	
 	

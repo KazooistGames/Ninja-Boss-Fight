@@ -8,19 +8,19 @@ var player_guys : Array[Guy] = []
 
 @onready var guy_prefab := preload("res://Scenes/Guy/Archetypes/Swordsman/Swordsman.tscn")
 
-func spawn_player() -> Guy:
+func spawn_player(position : Vector2i = Vector2i(250, -50)) -> Guy:
 	var new_guy : Guy = guy_prefab.instantiate()
 	player_guys.append(new_guy)
 	add_child(new_guy)
 	var harness : GameplayHarness = GameplayHarness.new()
 	new_guy.add_child(harness)
 	PlayerInterface.camera.target_guy = new_guy
-	new_guy.position = Vector2(500, -100)
+	new_guy.position = position
 	
 	#TODO: DELETE THE DUMMY
 	var dummy : Guy = guy_prefab.instantiate()
 	add_child(dummy)
-	dummy.position.x = 500
+	dummy.position = position
 	return new_guy
 	
 	

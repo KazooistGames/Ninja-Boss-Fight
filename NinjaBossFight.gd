@@ -1,6 +1,6 @@
 extends Node
 
-const TITLE = "res://Scenes/TitleScreen.tscn"
+const HOME = "res://Scenes/Map/Home.tscn"
 
 # collision layers:
 enum LAYER{
@@ -11,20 +11,21 @@ enum LAYER{
 
 
 enum GameState{
-	menus = 0,
+	home = 0,
 	session = 1,
 	loading = 2,
 }
-var game_state : GameState = GameState.menus
-var active_scene : Node
+var game_state : GameState = GameState.home
+var active_map : Map
+
 
 
 func load_scene(scene_path : String) -> void:
 	
 	assert(scene_path != '')
-	if active_scene == null:
+	if active_map == null:
 		pass
-	elif active_scene.scene_file_path == scene_path:
+	elif active_map.scene_file_path == scene_path:
 		push_warning('scene already loaded, reloading: ', scene_path)
 		
 	var scene_prefab = load(scene_path)
@@ -37,32 +38,33 @@ func load_scene(scene_path : String) -> void:
 	Lobby.despawn_players()
 
 	var new_map = scene_prefab.instantiate()
-	if active_scene != null:
-		active_scene.queue_free()
+	if active_map != null:
+		active_map.queue_free()
 		
-	active_scene = new_map
-	add_child(active_scene)
+	active_map = new_map
+	add_child(active_map)
 	
-	if active_scene.scene_file_path == TITLE:
-		game_state = GameState.menus
+	if active_map.scene_file_path == HOME:
+		game_state = GameState.home
+		get_window().content_scale_size = active_map.root_chunk.actual_size * Cell.SIZE
 		PlayerInterface.menu.toggle(true)
 	else:
 		game_state = GameState.session
+		get_window().content_scale_size = Vector2i(480, 270)
 		PlayerInterface.menu.toggle(false)
-		
+	if active_map is Map:
+		await active_map.built
 	PlayerInterface.fade_in()
 
 
 func quit() -> void:
 	if game_state == GameState.loading:
 		return
-	elif active_scene.scene_file_path == TITLE:
+	elif active_map.scene_file_path == HOME:
 		get_tree().quit()
 	else:
-		load_scene(TITLE)
+		load_scene(HOME)
 		
-		
-
 
 static func unit_parabola(x:float, period:float):
 		var scaled_x = (x-period) / period

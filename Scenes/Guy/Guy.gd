@@ -1,8 +1,8 @@
 @tool
 class_name Guy extends CharacterBody2D
 
-const MASK = SwordSquire.LAYER.TERRAIN + SwordSquire.LAYER.OBSTACLES + SwordSquire.LAYER.GUY
-const DUCK_MASK = SwordSquire.LAYER.TERRAIN
+const MASK = NinjaBossFight.LAYER.TERRAIN + NinjaBossFight.LAYER.OBSTACLES + NinjaBossFight.LAYER.GUY
+const DUCK_MASK = NinjaBossFight.LAYER.TERRAIN
 
 const DUCK_DURATION := 0.1
 const COYOTE_PERIOD := 0.1
