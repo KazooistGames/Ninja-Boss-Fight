@@ -7,3 +7,7 @@ res://Scenes/Guy/FrameRig/frameRig.gd
 res://Scenes/Guy/FrameRig/States/aerial.tscn
 res://Scenes/Guy/FrameRig/frameSheet.gd
 res://Scenes/Guy/FrameRig/States/slash.tscn
+res://Scenes/Guy/FrameRig/frameRig.tscn
+res://Scenes/Guy/FrameRig/hit_box.gd
+res://Scenes/Duel.tscn
+res://Scenes/Lobby/Lobby.gd

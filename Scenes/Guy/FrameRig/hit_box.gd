@@ -1,3 +1,4 @@
+
 class_name HitBox
 extends Area2D
 
@@ -5,8 +6,8 @@ extends Area2D
 
 @onready var parent : Guy = get_parent().get_parent()
 
-var guys_marked_for_hit : Array[CharacterBody2D] = []
-var guys_marked_for_parry : Array[CharacterBody2D] = []
+var guys_marked_for_hit : Array[Guy] = []
+var guys_marked_for_parry : Array[Guy] = []
 var items_marked_for_smack : Array[PhysicsBody2D] = []
 
 var colliders : Array[CollisionShape2D]
@@ -24,7 +25,6 @@ func _process(delta : float) -> void:
 			
 		parent.Stance.recovering:
 			_process_recovering(delta)		
-								
 		_:
 			pass
 			
@@ -73,12 +73,12 @@ func _process_recovering(_delta : float) -> void:
 	items_marked_for_smack.clear()
 	
 
-func _handle_guy_overlap(other_guy : CharacterBody2D, object_area : Area2D) -> void:
-	if other_guy.state == other_guy.State.dead:
+func _handle_guy_overlap(other_guy : Guy, object_area : Area2D) -> void:
+	if other_guy.stance == Guy.Stance.dead:
 		pass		
 	elif guys_marked_for_parry.has(other_guy):
 		pass
-	elif other_guy.state == other_guy.State.attacking and object_area.collision_layer == 8:
+	elif other_guy.stance == Guy.Stance.attacking and object_area.collision_layer == 8:
 		guys_marked_for_parry.append(other_guy)	
 		if guys_marked_for_hit.has(other_guy):
 			guys_marked_for_hit.erase(other_guy)
