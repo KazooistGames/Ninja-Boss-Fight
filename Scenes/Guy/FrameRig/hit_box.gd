@@ -2,8 +2,6 @@
 class_name HitBox
 extends Area2D
 
-@export var Position_Offset : Vector2 = Vector2(8, 0)
-
 @onready var parent : Guy = get_parent().get_parent()
 
 var guys_marked_for_hit : Array[Guy] = []
@@ -17,8 +15,6 @@ signal landed_hit(Guy)
 
 
 func _process(delta : float) -> void:
-	position = Position_Offset
-	position.x *= parent.facing_direction
 	match parent.stance:
 		parent.Stance.attacking:
 			_process_attacking(delta)

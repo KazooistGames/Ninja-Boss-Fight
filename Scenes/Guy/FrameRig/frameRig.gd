@@ -84,7 +84,7 @@ func _render_current_frame():
 func _simulate_current_frame(box : Area2D, box_sheets : Array[BoxSheet]):
 	var active_frame_index = current_frame_index - sheet.first_i
 	assert(box != null)
-	var colliders = box.get_children().filter(func(x): return x is CollisionShape2D)
+	var colliders = box.get_children().filter(func(x : Node): return x is CollisionShape2D and not x.is_queued_for_deletion())
 	assert(colliders.size() == box_sheets.size())
 	for index in range(min(colliders.size(), box_sheets.size())): # just a little robustness to prevent us from ever getting and index issue
 		var box_sheet : BoxSheet = box_sheets[index]
