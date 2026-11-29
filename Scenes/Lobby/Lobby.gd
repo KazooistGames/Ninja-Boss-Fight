@@ -4,7 +4,6 @@ extends Node
 manages player connectivity and provides gameplay harness lifecycle API
 '''
 
-
 var player_guys : Array[Guy] = []
 
 @onready var guy_prefab := preload("res://Scenes/Guy/Archetypes/Swordsman/Swordsman.tscn")
@@ -16,7 +15,8 @@ func spawn_player() -> Guy:
 	var harness : GameplayHarness = GameplayHarness.new()
 	new_guy.add_child(harness)
 	PlayerInterface.camera.target_guy = new_guy
-	new_guy.position.x = 500
+	new_guy.position = Vector2(500, -100)
+	
 	#TODO: DELETE THE DUMMY
 	var dummy : Guy = guy_prefab.instantiate()
 	add_child(dummy)

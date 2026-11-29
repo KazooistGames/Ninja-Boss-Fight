@@ -23,8 +23,8 @@ func _process(delta : float) -> void:
 			_process_recovering(delta)		
 		_:
 			pass
-			
-			
+
+
 func _process_attacking(_delta : float) -> void:
 	var colliding_areas : Array[Area2D] = get_overlapping_areas()	
 	for area in colliding_areas:
@@ -33,7 +33,8 @@ func _process_attacking(_delta : float) -> void:
 			pass
 		elif object is CharacterBody2D:
 			_handle_guy_overlap(object, area)
-			
+
+
 	var colliding_bodies : Array[Node2D] = get_overlapping_bodies()	
 	for body in colliding_bodies:		
 		if not parent.is_facing(body):
@@ -41,13 +42,13 @@ func _process_attacking(_delta : float) -> void:
 		elif body.collision_layer & 512 >= 1:
 			_handle_item_overlap(body)
 
-					
+
 func _process_recovering(_delta : float) -> void:
 	for guy in guys_marked_for_hit:		
-		if guy == null:
+		if guy != null:
+			landed_hit.emit(guy)
+		else:
 			continue
-						
-		landed_hit.emit(guy)
 		
 	guys_marked_for_hit.clear()	
 	for guy in guys_marked_for_parry:	

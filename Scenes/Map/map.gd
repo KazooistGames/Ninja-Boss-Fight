@@ -1,15 +1,21 @@
 class_name Map extends Node2D
 
 var all_chunks : Dictionary[Vector2i, Chunk] = {}
+var chunk_box : Node2D
 var root_chunk : Chunk
 
-@onready var chunk_prefab = preload("res://Scenes/Map/Chunk/chunk.tscn")
-#@onready var subviewport_container = $SubViewportContainer
-#@onready var subviewport = $SubViewportContainer/SubViewport
-@onready var chunk_box = $Chunks
 
 signal built
 signal reset
+	
+	
+@onready var chunk_prefab = preload("res://Scenes/Map/Chunk/chunk.tscn")
+func _ready() -> void:
+	chunk_box = Node2D.new()
+	add_child(chunk_box)
+	built.connect(Lobby.spawn_player)
+	reset.connect(Lobby.despawn_players)
+	
 	
 #TODO: rebuild this into some sort of testing harness outside the core code
 func _unhandled_input(event: InputEvent) -> void:
@@ -19,45 +25,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		if root_chunk:
 			root_chunk.toggle_tiles()
 
+
 func build():
 	reset.emit()
 	for chunk : Chunk in all_chunks.values():
 			chunk.queue_free()
 			all_chunks.erase(all_chunks.find_key(chunk))
-
 			
 	root_chunk = spawn_chunk(Vector2i.ZERO, Chunk.DEFAULT_SIZE )	
 	root_chunk.generate()
-	#update_viewport_container_bounds()
-	
-	await root_chunk.generated
-	var left = extrude_chunk(Vector2i.ZERO, Vector2i.LEFT)
-	var right = extrude_chunk(Vector2i.ZERO, Vector2i.RIGHT)
-
-	left.generate()
-	await left.generated 
-
-	right.generate()
-	await right.generated  
-	
-	# FINAL COLLAPSE INTO ONE GRID/CHUNK
-	var temp_chunk_iterator : Array[Chunk] = all_chunks.values().duplicate()
-	for chunk : Chunk in temp_chunk_iterator:
-		if chunk != root_chunk:
-			absorb_chunk(root_chunk, chunk)
-			
-	var bottom_row := root_chunk.get_cell_row(root_chunk.corner_max.y)
-	if bottom_row.any(func(cell : Cell) : return cell.Tag == Cell.Biomes.underground):
-		root_chunk.extend(Vector2i.UP, 1, Cell.Underground_Template_Set.pick_random())
-
-	#TODO: check for actual need to extend wings to improve intentionality of map
-	root_chunk.extend(Vector2i.LEFT, 2, Cell.Sky_Templates.pick_random())
-	root_chunk.extend(Vector2i.RIGHT, 2, Cell.Sky_Templates.pick_random())
-	root_chunk.extend(Vector2i.DOWN, 5, Cell.Sky_Templates.pick_random())
-
-	root_chunk.tile_over()
-	await root_chunk.tiled
 	built.emit()
+	
 	
 func spawn_chunk(chunk_coordinates : Vector2i, chunk_size : Vector2i, coordinate_offset := Vector2i.ZERO, cell_templates := Cell.Default_Templates) -> Chunk:
 	var new_chunk : Chunk = chunk_prefab.instantiate()
@@ -103,7 +81,6 @@ func extrude_chunk(origin_chunk_coords : Vector2i, direction : Vector2i, cell_te
 	return new_chunk
 	
 	
-	
 func absorb_chunk(target : Chunk, victim : Chunk):
 	#var target_chunk_coord : Vector2i = all_chunks.find_key(target)
 	var vore_chunk_coord : Vector2i = all_chunks.find_key(victim)
@@ -114,14 +91,5 @@ func absorb_chunk(target : Chunk, victim : Chunk):
 	all_chunks.erase(vore_chunk_coord)
 	return
 		
-
-	
-#func update_viewport_container_bounds() -> void:
-#
-	#subviewport_container.size = root_chunk.actual_size * Cell.SIZE
-	#chunk_box.position = -root_chunk.corner_min * Cell.SIZE
-	
-	#'''THIS NEEDS DELETED BEFORE MAKING REAL GAMEPLAY'''
-	#get_window().content_scale_size = subviewport_container.size
 	
 	

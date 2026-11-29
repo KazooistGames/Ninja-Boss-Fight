@@ -12,7 +12,7 @@ const RUN_CHARGE_BASE_PERIOD := 0.4
 const CHARGE_TIMER_MAX := 0.75
 const CHARGE_TIMER_MIN := 0.15
 const COOLDOWN_PERIOD := 0.4
-const POISE_BASE_RATE := 0.1
+const POISE_BASE_RATE := 0.15
 const POISE_BASE_COST := 0.2
 const JUMP_BASE_HEIGHT := 30
 const JUMP_MAGIC_NUMBER := 1960
@@ -137,16 +137,16 @@ func _movement(delta : float) -> void:
 		
 	# grounded movement
 	if is_on_floor():
-		if stance != Stance.ready: # doing somethingaw
+		if stance != Stance.ready: # doing something
 			target_speed = 0
 			effective_accel = BASE_ACCEL / 2.0
 		elif left_right == 0 or sign(left_right) != sign(velocity.x): # pivot
 			effective_accel = BASE_ACCEL		
-		elif abs(velocity.x) > abs(target_speed):
+		elif abs(velocity.x) > abs(target_speed): # beyond max_speed
 			effective_accel = BASE_ACCEL / 2.0
 		elif run_charge_timer >= RUN_CHARGE_BASE_PERIOD: # speeding up
 			var speed_ratio = clampf(abs(velocity.x)/BASE_SPEED, 0.0, 1.0)
-			effective_accel = lerpf(BASE_ACCEL, 0, pow(speed_ratio, 2))			
+			effective_accel = lerpf(BASE_ACCEL, 0, pow(speed_ratio, 2.5))			
 		else:
 			target_speed = 0
 			effective_accel = 0.0
@@ -240,11 +240,7 @@ func _process_state(delta : float) -> void:
 				run_charge_timer = 0.0
 			elif sign(left_right) != sign(velocity.x) and left_right != 0:
 				run_charge_timer = 0.0
-			else: # weird way to get the edge, but this is 
-				#if run_charge_timer == 0 and is_on_floor():
-					#var direction = Vector2.RIGHT * sign(left_right)
-					#var magnitude = BASE_SPEED / 10
-					#shove( direction * magnitude)
+			else:
 				run_charge_timer += delta * (1 + effective_poise)
 				
 		Stance.charging:
@@ -275,7 +271,10 @@ func _process_state(delta : float) -> void:
 				pass
 			elif jump_charge_timer >= JUMP_MIN_CHARGE:
 				release_jump()
-			
+		
+		Stance.ducking:
+			if is_wallhanging():
+				release_duck()
 			
 	if left_right == 0 or facing_locked:
 		pass
@@ -379,6 +378,8 @@ func dash() -> void:
 func duck() -> bool:
 	if stance == Stance.recovering or stance == Stance.attacking or stance == Stance.ducking:
 		return false
+	elif is_wallhanging():
+		return false
 	stance = Stance.ducking
 	frame_rig.playback_speed = 1.0
 	if left_right != 0:
@@ -391,7 +392,9 @@ func duck() -> bool:
 func release_duck() -> bool:
 	if stance != Stance.ducking:
 		return false
-	if frame_rig.playing:
+	elif is_wallhanging():
+		pass 
+	elif frame_rig.playing:
 		return false
 	elif (abs(velocity.x) > lerp(0, BASE_SPEED, effective_poise)):
 		return false

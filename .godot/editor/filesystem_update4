@@ -13,3 +13,10 @@ res://Scenes/Duel.tscn
 res://Scenes/Lobby/Lobby.gd
 res://Scenes/Duel.gd
 res://Scenes/Map/map.tscn
+res://Scenes/Map/Chunk/chunk.gd
+res://Scenes/Map/Chunk/chunk.tscn
+res://Scenes/Map/map.gd
+res://Scenes/Map/_builder.tscn
+res://Scenes/Map/_builder.gd
+res://Scenes/Guy/Guy.tscn
+res://addons/mapbuilder/mapbuilder.gd

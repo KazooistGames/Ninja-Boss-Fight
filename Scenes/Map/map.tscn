@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://cmigagy8anvbt"]
-
-[ext_resource type="Script" uid="uid://63fdnbh4ct6f" path="res://Scenes/Map/map.gd" id="1_qrdcc"]
-
-[node name="Map" type="Node2D" unique_id=105866871]
-script = ExtResource("1_qrdcc")
-
-[node name="Chunks" type="Node2D" parent="." unique_id=1308121861]
-position = Vector2(123.36, 338.095)

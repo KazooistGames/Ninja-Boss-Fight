@@ -4,5 +4,3 @@
 
 [node name="Duel" type="Node2D" unique_id=286121016]
 script = ExtResource("1_umi7p")
-
-[node name="Chunks" type="Node2D" parent="." unique_id=1764866570]
