@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ctx8sh1x6ntxw"]
+
+[node name="Title" type="MarginContainer" unique_id=1791123131]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=970159881]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=268085289]
+layout_mode = 2
+alignment = 1
+
+[node name="Header" type="Label" parent="VBoxContainer" unique_id=1786391155]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 36
+text = "Kazooist Games"
+horizontal_alignment = 1
+
+[node name="Logo" type="Label" parent="VBoxContainer" unique_id=639252226]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 12
+text = "<press anything to continue>"
+horizontal_alignment = 1

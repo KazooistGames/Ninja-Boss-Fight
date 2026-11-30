@@ -11,6 +11,7 @@ grow_vertical = 2
 script = ExtResource("1_ylr0r")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1092072455]
+visible = false
 layout_mode = 2
 
 [node name="Header" type="Label" parent="VBoxContainer" unique_id=376184567]
@@ -19,7 +20,7 @@ size_flags_vertical = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 36
-text = "Sword Squire"
+text = "Ninja Boss Fight"
 horizontal_alignment = 1
 
 [node name="Logo" type="Label" parent="VBoxContainer" unique_id=1694840004]

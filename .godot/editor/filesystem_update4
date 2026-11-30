@@ -16,3 +16,7 @@ res://Scenes/Map/Home.gd
 res://Scenes/Map/Duel.tscn
 res://Scenes/Map/Chunk/chunk.gd
 res://Scenes/PlayerInterface/Camera/Camera.tscn
+res://Scenes/PlayerInterface/Camera/Camera.gd
+res://Scenes/PlayerInterface/PlayerInterface.gd
+res://Title.tscn
+res://Scenes/PlayerInterface/PlayerInterface.tscn

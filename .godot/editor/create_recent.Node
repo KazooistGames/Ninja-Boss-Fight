@@ -1,5 +1,6 @@
-Guy
 ColorRect
+MarginContainer
+Guy
 CollisionShape2D
 StaticBody2D
 Node2D
@@ -11,5 +12,3 @@ CanvasLayer
 Sprite2D
 CollisionPolygon2D
 Camera2D
-CenterContainer
-SubViewport

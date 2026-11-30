@@ -1,4 +1,4 @@
-extends Camera2D
+class_name GameplayCamera extends Camera2D
 
 const base_x_speed := 0.25
 const base_y_speed := 0.25
@@ -28,6 +28,8 @@ var target_guy : Guy = null :
 			hud.visible = true
 		target_guy = value
 
+var fixed := false
+var fixed_spot := Vector2i(0, 0)
 
 func _ready():
 	hud.visible = false
@@ -51,10 +53,13 @@ func _process(delta : float) -> void:
 	
 	
 func _physics_process(delta: float) -> void:
-	if target_guy != null:
+	if fixed:
+		global_position = fixed_spot
+	elif target_guy != null:
 		track_guy_horizontally(delta)
 		track_guy_vertically(delta)
-	
+
+
 	
 func track_guy_horizontally(_delta):
 	assert(target_guy != null)
