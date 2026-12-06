@@ -17,21 +17,22 @@ func build():
 	root_chunk = spawn_chunk(Vector2i.ZERO,  MAP_SIZE)	
 	
 	root_chunk.generate()
+	await root_chunk.generated
 	
-	##guarantee dirt at bottom
-	#var ground_array : Array[Cell] = []
-	#ground_array.resize(MAP_SIZE.x)
-	#ground_array.fill(Cell.Ground_Templates.pick_random())
-	#root_chunk.fill(ground_array, MAP_SIZE - Vector2i.ONE, Vector2i.LEFT)
-	#
-	##guarantee sky at top
-	#var sky_array : Array[Cell] = []
-	#sky_array.resize(MAP_SIZE.x)
-	#sky_array.fill(Cell.Sky_Templates.pick_random())
-	#root_chunk.fill(sky_array, Vector2i.ZERO, Vector2i.RIGHT)
+	#guarantee dirt at bottom
+	var ground_array : Array[Cell] = []
+	ground_array.resize(MAP_SIZE.x)
+	ground_array.fill(Cell.Ground_Templates.pick_random())
+	root_chunk.fill(ground_array, MAP_SIZE - Vector2i.ONE, Vector2i.LEFT)
+	
+	#guarantee sky at top
+	var sky_array : Array[Cell] = []
+	sky_array.resize(MAP_SIZE.x)
+	sky_array.fill(Cell.Sky_Templates.pick_random())
+	root_chunk.fill(sky_array, Vector2i.ZERO, Vector2i.RIGHT)
 
 	
-	await root_chunk.generated
+
 	root_chunk.tile_over()
 	await root_chunk.tiled
 	built.emit()
