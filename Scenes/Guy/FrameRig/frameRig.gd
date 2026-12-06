@@ -137,7 +137,7 @@ func equalize_box_colliders(box_frames : Array[BoxSheet], container : Node2D):
 			colliders[i].debug_color = Color.SKY_BLUE
 		elif box_frames[i].type == BoxSheet.Type.hit:
 			colliders[i].debug_color = Color.RED
-		elif box_frames[i].type == BoxSheet.Type.hit:
+		elif box_frames[i].type == BoxSheet.Type.physics:
 			colliders[i].debug_color = Color.GREEN
 		colliders[i].debug_color.a = 0.3
 
