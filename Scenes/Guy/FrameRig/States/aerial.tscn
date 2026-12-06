@@ -16,7 +16,6 @@ height = Array[float]([16.0])
 [node name="physics" type="Node" parent="." unique_id=788387678]
 script = ExtResource("3_r36cb")
 type = 2
-offset = Array[Vector2i]([Vector2i(0, 10)])
-radius = Array[float]([2.0])
-height = Array[float]([8.0])
-rotation = Array[float]([90.0])
+offset = Array[Vector2i]([Vector2i(0, 4)])
+radius = Array[float]([3.0])
+height = Array[float]([11.0])

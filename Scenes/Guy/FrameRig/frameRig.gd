@@ -56,11 +56,11 @@ func _physics_process(delta: float) -> void:
 
 	current_frame_index = clampi(current_frame_index, sheet.first_i, sheet.last_i)
 	_render_current_frame()
+	_simulate_current_frame(get_parent(), sheet.physics_frames)
 	if hurtbox != null:
 		_simulate_current_frame(hurtbox, sheet.hurt_frames)
 	if hitbox != null:
 		_simulate_current_frame(hitbox, sheet.hit_frames)
-
 
 func _get_next_frame():
 	if current_frame_index < sheet.last_i:
@@ -82,10 +82,10 @@ func _render_current_frame():
 		region_rect = Rect2(x, y, w, h)
 
 
-func _simulate_current_frame(box : Area2D, box_sheets : Array[BoxSheet]):
+func _simulate_current_frame(container : Node2D, box_sheets : Array[BoxSheet]):
 	var active_frame_index = current_frame_index - sheet.first_i
-	assert(box != null)
-	var colliders = box.get_children().filter(func(x : Node): return x is CollisionShape2D and not x.is_queued_for_deletion())
+	assert(container != null)
+	var colliders = container.get_children().filter(func(x : Node): return x is CollisionShape2D and not x.is_queued_for_deletion())
 	assert(colliders.size() == box_sheets.size())
 	for index in range(min(colliders.size(), box_sheets.size())): # just a little robustness to prevent us from ever getting and index issue
 		var box_sheet : BoxSheet = box_sheets[index]
@@ -137,6 +137,8 @@ func equalize_box_colliders(box_frames : Array[BoxSheet], container : Node2D):
 			colliders[i].debug_color = Color.SKY_BLUE
 		elif box_frames[i].type == BoxSheet.Type.hit:
 			colliders[i].debug_color = Color.RED
+		elif box_frames[i].type == BoxSheet.Type.hit:
+			colliders[i].debug_color = Color.GREEN
 		colliders[i].debug_color.a = 0.3
 
 			
