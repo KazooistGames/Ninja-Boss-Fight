@@ -1,7 +1,7 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1796528594
-NinjaBossFight.gd::GDScript::4272939672952730757::1796006164::0::1::::<>Node<><>0<>0<><>::
-Title.tscn::PackedScene::6155946298819114408::1796528466::0::1::::<><><>0<>0<><>::
+::res://::1796529191
+NinjaBossFight.gd::GDScript::4272939672952730757::1796529171::0::1::::<>Node<><>0<>0<><>::
+Title.tscn::PackedScene::6155946298819114408::1796529171::0::1::::<><><>0<>0<><>::uid://mt1m03dm3kgr::::res://_resources/Requiem Bold.otf
 ::res://_archive/::1795814713
 atmosphere.png::CompressedTexture2D::3904215178059579040::1795814713::1795814713::1::::<><><>0<>0<>745736e6aef90fa2feb0945965f27f11<>res://.godot/imported/atmosphere.png-1fc6ade16af5dc3cadae19860915dfce.ctex::
 dirt.png::CompressedTexture2D::7079345210891627980::1795814713::1795814713::1::::<><><>0<>0<>04dd036b6c29fbd71a621cb07ffb0206<>res://.godot/imported/dirt.png-4505924153ed48bc625dc779f566ecda.ctex::
@@ -9,7 +9,7 @@ dirt_grid.png::CompressedTexture2D::6294840811316187719::1795814713::1795814713:
 fog.png::CompressedTexture2D::7352345476846287732::1795814713::1795814713::1::::<><><>0<>0<>0c46a523a85de82c7ffadef27d11c246<>res://.godot/imported/fog.png-d5b1e3ee5e064c42ea14fd3a57ea9a81.ctex::
 icon.svg::CompressedTexture2D::5924297756986210548::1795814713::1795814713::1::::<><><>0<>0<>9566af738f1344e398f6e78eda2c5319<>res://.godot/imported/icon.svg-c05a762c69aadf642ca938dd14f4315b.ctex::
 README.md::TextFile::-1::1795814713::0::1::::<><><>0<>0<><>::
-::res://_resources/::1796528594
+::res://_resources/::1796528600
 Requiem Bold.otf::FontFile::883090728814043013::1673793840::1796528600::1::::<><><>0<>0<>099b4d4c080965f0ead7a05c74abd63d<>res://.godot/imported/Requiem Bold.otf-0724d984adf3f05998a92527bbff2d6e.fontdata::
 ::res://_tests/::1795814713
 Test.tscn::PackedScene::8362263665702462238::1795814713::0::1::::<><><>0<>0<><>::
@@ -277,10 +277,10 @@ s___.png::CompressedTexture2D::4811092496059835233::1795814713::1795814713::1:::
 ::res://Scenes/PlayerInterface/::1796006624
 GameplayHarness.gd::GDScript::836760690424342555::1795977242::0::1::::GameplayHarness<>Node<><>0<>0<><>::
 PlayerInterface.gd::GDScript::4583547797457649433::1796006552::0::1::::<>Node<><>0<>0<><>::
-PlayerInterface.tscn::PackedScene::4485152983940534710::1796006624::0::1::::<><><>0<>0<><>::uid://b6kkmlebgw6dh::::res://Scenes/PlayerInterface/PlayerInterface.gd<>uid://q1gkvwik1xei::::res://Scenes/PlayerInterface/Menu/Menu.tscn<>uid://cvoldq46v0xyn::::res://Scenes/PlayerInterface/Camera/Camera.tscn
-::res://Scenes/PlayerInterface/Camera/::1795992609
-Camera.gd::GDScript::5398665332297802219::1795992408::0::1::::GameplayCamera<>Camera2D<><>0<>0<><>::
-Camera.tscn::PackedScene::6276382503254366417::1795992609::0::1::::<><><>0<>0<><>::uid://ci6fh2bff5v1d::::res://Scenes/PlayerInterface/Camera/Camera.gd
+PlayerInterface.tscn::PackedScene::4485152983940534710::1796529195::0::1::::<><><>0<>0<><>::uid://b6kkmlebgw6dh::::res://Scenes/PlayerInterface/PlayerInterface.gd<>uid://q1gkvwik1xei::::res://Scenes/PlayerInterface/Menu/Menu.tscn<>uid://cvoldq46v0xyn::::res://Scenes/PlayerInterface/Camera/Camera.tscn
+::res://Scenes/PlayerInterface/Camera/::1796529191
+Camera.tscn::PackedScene::6276382503254366417::1796529191::0::1::::<><><>0<>0<><>::uid://ci6fh2bff5v1d::::res://Scenes/PlayerInterface/Camera/GameplayCamera.gd
+GameplayCamera.gd::GDScript::5398665332297802219::1795992408::0::1::::GameplayCamera<>Camera2D<><>0<>0<><>::
 ::res://Scenes/PlayerInterface/Menu/::1795992776
 Menu.gd::GDScript::6093770326049700244::1795989504::0::1::::MainMenu<>MarginContainer<><>0<>0<><>::
 Menu.tscn::PackedScene::1177078617063665628::1795992776::0::1::::<><><>0<>0<><>::uid://cs24ribrvp1d5::::res://Scenes/PlayerInterface/Menu/Menu.gd

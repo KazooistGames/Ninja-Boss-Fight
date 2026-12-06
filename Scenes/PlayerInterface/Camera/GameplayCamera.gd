@@ -1,10 +1,12 @@
 class_name GameplayCamera extends Camera2D
 
-const base_x_speed := 0.25
-const base_y_speed := 0.25
-const y_range := (Guy.JUMP_BASE_HEIGHT * 3) + 1
-const deadband_period := 3
+const BASE_X_SCROLL_SPEED := 0.25
+const BASE_Y_SCROLL_SPEED := 0.25
+const Y_DEADBAND := (Guy.JUMP_BASE_HEIGHT * 3) + 1
+const DEADBAND_PERIOD := 3
 
+const GAMEPLAY_RESOLUTION := Vector2i(480, 270)
+const WINDOW_RESOLUTION := Vector2i(1920, 1080)
 
 @export var target_position := Vector2(0, 0)
 
@@ -37,11 +39,14 @@ func _ready():
 	window.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 	window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER
-	# Actual window size on screen
-	window.size = Vector2i(1920, 1080)
-	# Internal resolution the game renders at
-	window.content_scale_size = Vector2i(480, 270)
 	
+	# Actual window size on screen
+	window.size = WINDOW_RESOLUTION
+	# Internal resolution the game renders at
+	window.content_scale_size = GAMEPLAY_RESOLUTION
+	
+	NinjaBossFight.changed_scene.connect(assert_render_resolution)
+
 
 func _process(delta : float) -> void:
 	if target_guy != null:
@@ -65,25 +70,25 @@ func track_guy_horizontally(_delta):
 	assert(target_guy != null)
 	x_target = target_guy.global_position.x
 	var offset_from_target : float = abs(x_target - global_position.x)
-	var speed = base_x_speed + offset_from_target / 20.0
+	var speed = BASE_X_SCROLL_SPEED + offset_from_target / 20.0
 	global_position.x = move_toward(global_position.x, target_position.x, speed)
 
 
 func track_guy_vertically(delta):
 	assert(target_guy != null)
 	var offset_from_target : float = abs(y_target - global_position.y)
-	if y_deadband_timer >= deadband_period:
+	if y_deadband_timer >= DEADBAND_PERIOD:
 		y_deadbanded = false
 		y_deadband_timer = 0.0
 	elif y_deadbanded:
 		y_target = target_guy.global_position.y + y_offset
 	else:
-		var speed = base_y_speed + offset_from_target/25.0
+		var speed = BASE_Y_SCROLL_SPEED + offset_from_target/25.0
 		global_position.y = move_toward(global_position.y, y_target, speed)
-		if abs(y_target - target_guy.global_position.y) >= y_range:
+		if abs(y_target - target_guy.global_position.y) >= Y_DEADBAND:
 			y_target = target_guy.global_position.y + y_offset
 			
-	if offset_from_target >= y_range:
+	if offset_from_target >= Y_DEADBAND:
 		y_deadbanded = false
 	elif offset_from_target <= 0.01:
 		y_deadband_timer = 0.0
@@ -121,4 +126,18 @@ func can_see_through_all_concealments(other_guy : CharacterBody2D) -> bool:
 		elif not target_guy.Concealments.has(concealment):
 			return false
 	return true
-		
+	
+	
+func assert_render_resolution():
+	var active_scene = NinjaBossFight.active_scene
+	if active_scene.scene_file_path == NinjaBossFight.HOME:
+		# fixed camera that renders exactly the entire hub
+		var true_map_size = active_scene.root_chunk.actual_size * Cell.SIZE
+		get_window().content_scale_size = true_map_size
+		fixed_spot = true_map_size / 2
+		fixed = true
+		PlayerInterface.menu.toggle(true)
+	else:
+		get_window().content_scale_size = GAMEPLAY_RESOLUTION
+		PlayerInterface.camera.fixed = false
+		PlayerInterface.menu.toggle(false)

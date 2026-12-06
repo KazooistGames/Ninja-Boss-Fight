@@ -20,6 +20,7 @@ var game_state : GameState = GameState.boot
 var active_scene : Node
 var true_map_size : Vector2i
 
+signal changed_scene
 
 func _ready():
 	get_window().content_scale_size = GAMEPLAY_RESOLUTION
@@ -53,21 +54,14 @@ func load_scene(scene_path : String) -> void:
 	if active_scene is Map:
 		await active_scene.built
 		
-	true_map_size = active_scene.root_chunk.actual_size * Cell.SIZE
+	
 	
 	if active_scene.scene_file_path == HOME:
 		game_state = GameState.home
-		get_window().content_scale_size = true_map_size
-		PlayerInterface.camera.fixed_spot = true_map_size / 2
-		PlayerInterface.camera.fixed = true
-		PlayerInterface.menu.toggle(true)
 	else:
 		game_state = GameState.session
-		get_window().content_scale_size = GAMEPLAY_RESOLUTION
-		PlayerInterface.camera.fixed = false
-		PlayerInterface.menu.toggle(false)
 		
-
+	changed_scene.emit()
 	PlayerInterface.fade_in()
 
 

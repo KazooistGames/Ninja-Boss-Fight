@@ -20,3 +20,4 @@ res://Scenes/PlayerInterface/Camera/Camera.gd
 res://Scenes/PlayerInterface/PlayerInterface.gd
 res://Title.tscn
 res://Scenes/PlayerInterface/PlayerInterface.tscn
+res://Scenes/PlayerInterface/Camera/GameplayCamera.gd
