@@ -54,33 +54,31 @@ func extrude_chunk(origin_chunk_coords : Vector2i, direction : Vector2i, cell_te
 	assert(all_chunks.has(origin_chunk_coords))
 	assert([Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT].has(direction))
 	var base = all_chunks[origin_chunk_coords]
-	var border : Array[Cell]
-	var start : Vector2i
-	var increment : Vector2i
+	var source_border_cells : Array[Cell]
+	var seed_cell_start_coord : Vector2i
+	var seed_cell_increment : Vector2i
 	match direction:
 		Vector2i.UP:
-			border = base.get_cell_row(base.corner_min.y)
-			start = Vector2i(base.corner_min.x, base.corner_max.y)
-			increment = Vector2i(1, 0)
+			source_border_cells = base.get_cell_row(base.corner_min.y)
+			seed_cell_start_coord = Vector2i(base.corner_min.x, base.corner_max.y)
+			seed_cell_increment = Vector2i(1, 0)
 		Vector2i.DOWN:
-			border = base.get_cell_row(base.corner_max.y)
-			start = Vector2i(base.corner_min.x, base.corner_min.y)
-			increment = Vector2i(1, 0)
+			source_border_cells = base.get_cell_row(base.corner_max.y)
+			seed_cell_start_coord = Vector2i(base.corner_min.x, base.corner_min.y)
+			seed_cell_increment = Vector2i(1, 0)
 		Vector2i.LEFT:
-			border = base.get_cell_column(base.corner_min.x)
-			start = Vector2i(base.corner_max.x, base.corner_min.y)
-			increment = Vector2i(0, 1)
+			source_border_cells = base.get_cell_column(base.corner_min.x)
+			seed_cell_start_coord = Vector2i(base.corner_max.x, base.corner_min.y)
+			seed_cell_increment = Vector2i(0, 1)
 		Vector2i.RIGHT:
-			border = base.get_cell_column(base.corner_max.x)
-			start = Vector2i(base.corner_min.x, base.corner_min.y)
-			increment = Vector2i(0, 1)
+			source_border_cells = base.get_cell_column(base.corner_max.x)
+			seed_cell_start_coord = Vector2i(base.corner_min.x, base.corner_min.y)
+			seed_cell_increment = Vector2i(0, 1)
 			
 	var new_coords := origin_chunk_coords + direction		
 	var new_chunk = spawn_chunk(new_coords, base.actual_size, base.corner_min, cell_templates)	
-	var cell_coordinates := start			
-	for cell in border:
-		new_chunk.collapse_cell(cell_coordinates, cell)
-		cell_coordinates += increment
+	var cell_coordinates := seed_cell_start_coord
+	new_chunk.fill(source_border_cells, seed_cell_start_coord, seed_cell_increment)	
 	return new_chunk
 	
 	
@@ -94,5 +92,3 @@ func absorb_chunk(target : Chunk, victim : Chunk):
 	all_chunks.erase(vore_chunk_coord)
 	return
 		
-	
-	

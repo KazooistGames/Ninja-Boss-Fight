@@ -131,6 +131,12 @@ static var Sky_Templates : Array[Cell]:
 		results.append_array((load_Template('res://Scenes/Map/Cell/prototypes/sky.tres')))
 		return results	
 
+static var Ground_Templates : Array[Cell]:
+	get():
+		var results : Array[Cell] = []
+		results.append_array((load_Template('res://Scenes/Map/Cell/prototypes/ground.tres')))
+		return results	
+
 static func load_Template_Folder(target_path) -> Array[Cell]:
 	var results: Array[Cell] = []
 	var dir = DirAccess.open(target_path)

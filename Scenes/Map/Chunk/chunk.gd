@@ -133,7 +133,7 @@ func init_cell(coordinates):
 	#add_child(new_label)
 
 
-func collapse_cell(coordinates : Vector2i, chosen : Cell):
+func collapse_cell(coordinates : Vector2i, chosen : Cell, inhibit_entropy := false):
 
 	grid_cells[coordinates] = chosen
 	grid_candidates[coordinates] = [chosen]
@@ -142,13 +142,18 @@ func collapse_cell(coordinates : Vector2i, chosen : Cell):
 	add_child(tile)
 	tile.position = coordinates * Cell.SIZE
 	
+	if grid_cells.size() == grid_candidates.size():
+		collapsed_cell.emit()
+	
+	if inhibit_entropy:
+		return
+		
 	for neighbor_offset in valid_neighbor_offsets(coordinates):
 		var neighbor_coordinates = coordinates + neighbor_offset
 		if not neighbor_coordinates in grid_cells:		
 			entropy_propagation_queue.push_back(coordinates + neighbor_offset)
 		
-	if grid_cells.size() == grid_candidates.size():
-		collapsed_cell.emit()
+
 		
 	
 	
@@ -284,5 +289,10 @@ func extend(direction : Vector2i, count : int = 1, fill : Cell = null):
 	if count > 1:
 		extend(direction, count-1, fill)
 	
-	
+
+func fill(content : Array[Cell], start_coordinate : Vector2i, increment : Vector2i):
+	var coordinate = start_coordinate	
+	for cell : Cell in content:
+		collapse_cell(coordinate, cell, true)
+		coordinate += increment	
 	
