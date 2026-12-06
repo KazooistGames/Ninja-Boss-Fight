@@ -10,6 +10,7 @@ extends Node
 @export var loop := false
 var hit_frames : Array[BoxSheet]
 var hurt_frames : Array[BoxSheet]
+var physics_frames : Array[BoxSheet]
 
 
 func _ready() -> void:
@@ -25,3 +26,6 @@ func _ready() -> void:
 			BoxSheet.Type.hit:
 				if not hit_frames.has(child):
 					hit_frames.append(child)
+			BoxSheet.Type.physics:
+				if not physics_frames.has(child):
+					physics_frames.append(child)

@@ -13,3 +13,11 @@ last_i = 14
 
 [node name="hurt" type="Node" parent="." unique_id=143707918]
 script = ExtResource("3_8qrym")
+
+[node name="physics" type="Node" parent="." unique_id=695901989]
+script = ExtResource("3_8qrym")
+type = 2
+offset = Array[Vector2i]([Vector2i(0, 10)])
+radius = Array[float]([2.0])
+height = Array[float]([8.0])
+rotation = Array[float]([90.0])

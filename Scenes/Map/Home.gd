@@ -30,7 +30,6 @@ func build():
 	sky_array.resize(MAP_SIZE.x)
 	sky_array.fill(Cell.Sky_Templates.pick_random())
 	root_chunk.fill(sky_array, Vector2i.ZERO, Vector2i.RIGHT)
-
 	
 
 	root_chunk.tile_over()

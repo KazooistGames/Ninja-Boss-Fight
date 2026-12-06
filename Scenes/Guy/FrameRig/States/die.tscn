@@ -2,9 +2,18 @@
 
 [ext_resource type="Script" uid="uid://cjmb2t8shvcb0" path="res://Scenes/Guy/FrameRig/frameSheet.gd" id="1_bns45"]
 [ext_resource type="Texture2D" uid="uid://bfjx4ur3gsug8" path="res://Scenes/Guy/Archetypes/Swordsman/Sheets/swordsman_die-Sheet.png" id="2_swk8o"]
+[ext_resource type="Script" uid="uid://ybahaesvpiuc" path="res://Scenes/Guy/FrameRig/boxSheet.gd" id="3_swk8o"]
 
 [node name="die" type="Node" unique_id=940246265]
 script = ExtResource("1_bns45")
 texture = ExtResource("2_swk8o")
 fps = 4
 last_i = 4
+
+[node name="physics" type="Node" parent="." unique_id=221859488]
+script = ExtResource("3_swk8o")
+type = 2
+offset = Array[Vector2i]([Vector2i(0, 10)])
+radius = Array[float]([2.0])
+height = Array[float]([8.0])
+rotation = Array[float]([90.0])

@@ -20,3 +20,11 @@ script = ExtResource("3_1x5i0")
 type = 1
 offset = Array[Vector2i]([Vector2i(8, -6), Vector2i(8, 6), Vector2i(0, 6), Vector2i(-8, 0)])
 height = Array[float]([12.0, 12.0, 12.0, 24.0])
+
+[node name="physics" type="Node" parent="." unique_id=2020181522]
+script = ExtResource("3_1x5i0")
+type = 2
+offset = Array[Vector2i]([Vector2i(0, 10)])
+radius = Array[float]([2.0])
+height = Array[float]([8.0])
+rotation = Array[float]([90.0])

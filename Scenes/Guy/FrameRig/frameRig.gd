@@ -25,6 +25,7 @@ extends Sprite2D
 			frame_timer = 0
 			equalize_box_colliders(sheet.hurt_frames, hurtbox)
 			equalize_box_colliders(sheet.hit_frames, hitbox)
+			equalize_box_colliders(sheet.physics_frames, get_parent())
 			play()		
 
 signal started()
@@ -118,16 +119,16 @@ func set_state(state_name : String):
 			break
 	
 	
-func equalize_box_colliders(box_frames : Array[BoxSheet], box : Area2D):
-	if box == null:
+func equalize_box_colliders(box_frames : Array[BoxSheet], container : Node2D):
+	if container == null:
 		return
 	var colliders : Array[CollisionShape2D]
-	colliders.assign(box.get_children().filter(func(x): return x is CollisionShape2D))
+	colliders.assign(container.get_children().filter(func(x): return x is CollisionShape2D))
 	while(colliders.size() < box_frames.size()):
 		var new_col = CollisionShape2D.new()
 		new_col.shape = CapsuleShape2D.new()
 		colliders.append(new_col)
-		box.add_child(new_col)
+		container.add_child(new_col)
 	while(colliders.size() > box_frames.size()):	
 		colliders.pop_back().queue_free()
 	assert(colliders.size() == box_frames.size())

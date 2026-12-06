@@ -13,3 +13,11 @@ loop = true
 [node name="hurtSheet" type="Node" parent="." unique_id=376689184]
 script = ExtResource("3_argik")
 offset = Array[Vector2i]([Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(2, 1)])
+
+[node name="physics" type="Node" parent="." unique_id=2052950952]
+script = ExtResource("3_argik")
+type = 2
+offset = Array[Vector2i]([Vector2i(0, 10)])
+radius = Array[float]([2.0])
+height = Array[float]([8.0])
+rotation = Array[float]([90.0])

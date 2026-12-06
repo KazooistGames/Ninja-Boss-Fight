@@ -15,3 +15,11 @@ script = ExtResource("3_dt3cp")
 offset = Array[Vector2i]([Vector2i(1, 2), Vector2i(-1, 6)])
 radius = Array[float]([6.0, 6.0])
 height = Array[float]([18.0, 10.0])
+
+[node name="physics" type="Node" parent="." unique_id=164572301]
+script = ExtResource("3_dt3cp")
+type = 2
+offset = Array[Vector2i]([Vector2i(0, 10)])
+radius = Array[float]([2.0])
+height = Array[float]([8.0])
+rotation = Array[float]([90.0])
